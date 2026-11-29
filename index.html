@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineer Hub — Konsultasi Proses, Service Alat & Spare Part Industri</title>
+  <title>Indumate — Solusi Konsultasi, Perawatan & Spare Part Industri</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,9 +23,9 @@
               light: '#1E293B'
             },
             teal: {
-              DEFAULT: '#0F766E',
+              DEFAULT: '#0D9488',
               light: '#F0FDFA',
-              dark: '#115E59'
+              dark: '#0F766E'
             },
             amber: {
               DEFAULT: '#D97706',
@@ -44,484 +44,521 @@
       background-color: #F8FAFC;
       color: #0F172A;
     }
-    .blueprint-bg {
-      background-color: #0F172A;
-      background-image: 
-        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
+    /* Sembunyikan scrollbar horizontal pada tab mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi perpindahan tab */
+    @keyframes tabFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-panel.active {
+      display: block;
+      animation: tabFadeSlide 0.28s ease-out forwards;
+    }
+    .tab-panel {
+      display: none;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-teal selection:text-white">
+<body class="antialiased selection:bg-teal selection:text-white flex flex-col min-h-screen">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-navy">
-        <span class="w-9 h-9 rounded-xl bg-teal text-white flex items-center justify-center shadow-xs">
-          <i data-lucide="settings" class="w-5 h-5"></i>
+  <!-- Top Navigation dengan Tab Bergeser (Tanpa Dropdown Turun ke Bawah) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Indumate -->
+      <button type="button" onclick="switchTab('beranda')" class="flex items-center gap-2.5 font-extrabold text-lg sm:text-xl tracking-tight text-navy shrink-0 cursor-pointer">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal to-navy text-white flex items-center justify-center shadow-xs">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
         </span>
-        <span>Engineer<span class="text-teal">Hub</span></span>
-      </a>
+        <span>Indu<span class="text-teal">mate</span></span>
+      </button>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#layanan" class="hover:text-teal transition-colors">Layanan</a>
-        <a href="#spesialis" class="hover:text-teal transition-colors">Tim Spesialis</a>
-        <a href="#sparepart" class="hover:text-teal transition-colors">Spare Part</a>
-        <a href="#pemesanan" class="hover:text-teal transition-colors">Estimasi &amp; Pesan</a>
+      <!-- Tab Navigasi Horizontal & Sliding Indicator -->
+      <nav class="relative flex items-center overflow-x-auto no-scrollbar py-1" id="topTabNav" aria-label="Menu Utama">
+        <div class="relative flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70" id="tabTrack">
+          <!-- Indikator Geser -->
+          <div id="tabSlider" class="absolute top-1 bottom-1 left-1 rounded-lg bg-white shadow-xs transition-all duration-300 ease-out pointer-events-none"></div>
+
+          <button type="button" data-tab="beranda" onclick="switchTab('beranda')"
+                  class="nav-tab relative z-10 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-navy rounded-lg whitespace-nowrap transition-colors">
+            Beranda
+          </button>
+          <button type="button" data-tab="layanan" onclick="switchTab('layanan')"
+                  class="nav-tab relative z-10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy rounded-lg whitespace-nowrap transition-colors">
+            Layanan
+          </button>
+          <button type="button" data-tab="spesialis" onclick="switchTab('spesialis')"
+                  class="nav-tab relative z-10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy rounded-lg whitespace-nowrap transition-colors">
+            Spesialis
+          </button>
+          <button type="button" data-tab="sparepart" onclick="switchTab('sparepart')"
+                  class="nav-tab relative z-10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy rounded-lg whitespace-nowrap transition-colors">
+            Spare Part
+          </button>
+          <button type="button" data-tab="pemesanan" onclick="switchTab('pemesanan')"
+                  class="nav-tab relative z-10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-teal hover:text-teal-dark rounded-lg whitespace-nowrap transition-colors flex items-center gap-1.5">
+            <span>Pesan &amp; Estimasi</span>
+          </button>
+        </div>
       </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="#pemesanan" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal text-white text-sm font-semibold hover:bg-teal-dark transition-colors shadow-xs">
-          <span>Pesan Layanan</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-border text-navy" aria-label="Buka Menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-border px-6 py-4 space-y-3 text-sm font-semibold text-slate-700">
-      <a href="#layanan" class="block hover:text-teal">Layanan Konsultasi &amp; Jasa</a>
-      <a href="#spesialis" class="block hover:text-teal">Tim Spesialis Unit</a>
-      <a href="#sparepart" class="block hover:text-teal">Katalog Spare Part</a>
-      <a href="#pemesanan" class="block text-teal">Formulir Pemesanan &amp; Estimasi</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="blueprint-bg text-white border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal/20 border border-teal/40 text-teal-light text-xs font-mono mb-6">
-          <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
-          Solusi Teknik untuk UMKM &amp; Perusahaan Industri
+  <!-- Konten Utama (Berbasis Tab) -->
+  <main class="flex-1">
+
+    <!-- ==================== TAB 1: BERANDA ==================== -->
+    <section id="panel-beranda" class="tab-panel active">
+      <!-- Hero dengan Latar Belakang Pabrik Bergradasi (pabrik1.jpg - pabrik4.jpg) -->
+      <div class="relative overflow-hidden bg-navy text-white">
+        <!-- Layer Gambar Latar Belakang Berganti Otomatis -->
+        <div class="absolute inset-0 z-0">
+          <img id="heroBgImage" src="pabrik1.jpg" alt="Latar Fasilitas Industri"
+               class="w-full h-full object-cover opacity-35 transition-opacity duration-700"
+               onerror="this.style.opacity='0'" />
+          <!-- Gradasi Halus -->
+          <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-teal-dark/75"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/60"></div>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]">
-          Konsultasi Proses, Perawatan Peralatan &amp; Spare Part Industri Terpadu.
-        </h1>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Teks Utama -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-light text-xs font-mono">
+              <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
+              Partner Teknik UMKM &amp; Perusahaan Industri
+            </div>
 
-        <p class="mt-5 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Optimalkan efisiensi produksi dan cegah *downtime* pabrik bersama tim spesialis teknik kami. Mulai dari pemilihan spesifikasi alat, pembersihan *fouling*, *preventive maintenance*, hingga penyediaan komponen pengganti.
-        </p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]">
+              Konsultasi Alat Proses &amp; Perawatan Industri dalam Satu Pintu.
+            </h1>
 
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href="#pemesanan" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber text-white font-bold text-sm hover:bg-amber-dark transition-colors shadow-lg">
-            <i data-lucide="calculator" class="w-4 h-4"></i>
-            <span>Cek Rekomendasi &amp; Estimasi Biaya</span>
-          </a>
-          <a href="#spesialis" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold text-sm hover:bg-white/15 transition-colors">
-            <span>Lihat Tim Spesialis</span>
-          </a>
-        </div>
-      </div>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-xl">
+              <strong class="text-white">Indumate</strong> membantu UMKM hingga pabrik skala industri memilih spesifikasi peralatan yang tepat, mengatasi kendala operasi, melakukan <em>preventive maintenance</em>, serta menyediakan <em>spare part</em> pengganti.
+            </p>
 
-      <!-- Highlight Card -->
-      <div class="lg:col-span-5 bg-navy-light/90 border border-slate-700/80 rounded-2xl p-6 sm:p-7 space-y-5 shadow-xl">
-        <div class="flex items-center justify-between border-b border-slate-700 pb-4">
-          <span class="font-mono text-xs uppercase tracking-wider text-amber font-semibold">Alur Layanan Cepat</span>
-          <span class="text-xs text-slate-400">UMKM &amp; Industri</span>
-        </div>
-
-        <div class="space-y-4 text-sm">
-          <div class="flex items-start gap-3.5">
-            <span class="w-7 h-7 rounded-lg bg-teal/20 text-teal-light font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">01</span>
-            <div>
-              <p class="font-bold text-white">Pilih Jenis Layanan &amp; Unit Alat</p>
-              <p class="text-slate-400 text-xs mt-0.5">Konsultasi spesifikasi, *service* berkala, atau penggantian *spare part*.</p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" onclick="switchTab('pemesanan')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal hover:bg-teal-dark text-white font-bold text-sm transition-all shadow-lg cursor-pointer">
+                <i data-lucide="calculator" class="w-4 h-4"></i>
+                <span>Konsultasi &amp; Cek Estimasi</span>
+              </button>
+              <button type="button" onclick="switchTab('layanan')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all cursor-pointer">
+                <span>Jelajahi Layanan</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
             </div>
           </div>
 
-          <div class="flex items-start gap-3.5">
-            <span class="w-7 h-7 rounded-lg bg-teal/20 text-teal-light font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">02</span>
-            <div>
-              <p class="font-bold text-white">Jelaskan Masalah &amp; Unggah Foto</p>
-              <p class="text-slate-400 text-xs mt-0.5">Lampirkan foto kondisi fisik, kerak/*fouling*, atau *nameplate* alat.</p>
-            </div>
-          </div>
+          <!-- Bingkai Galeri Foto Pabrik Rasio 4:3 (pabrik1.jpg - pabrik4.jpg) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-navy-light aspect-[4/3] group">
+              <img id="showcaseImg" src="pabrik1.jpg" alt="Dokumentasi Unit Industri"
+                   class="w-full h-full object-cover transition-all duration-500"
+                   onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect width=%22100%%22 height=%22100%%22 fill=%22%231E293B%22/><text x=%2250%%22 y=%2250%%22 fill=%22%2394A3B8%22 font-family=%22sans-serif%22 font-size=%2222%22 text-anchor=%22middle%22>Foto Pabrik (Rasio 4:3)</text></svg>'" />
 
-          <div class="flex items-start gap-3.5">
-            <span class="w-7 h-7 rounded-lg bg-amber/20 text-amber font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">03</span>
-            <div>
-              <p class="font-bold text-white">Dapatkan Rekomendasi &amp; Estimasi</p>
-              <p class="text-slate-400 text-xs mt-0.5">Sistem memberikan panduan awal &amp; rincian biaya yang ditangani spesialis.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+              <!-- Gradasi Bawah pada Foto 4:3 -->
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/25 to-transparent"></div>
 
-  <!-- Target Pasar Banner -->
-  <section class="bg-white border-b border-border py-8">
-    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="flex items-start gap-4 p-4 rounded-xl bg-canvas border border-border">
-        <div class="w-11 h-11 rounded-xl bg-teal-light text-teal flex items-center justify-center shrink-0">
-          <i data-lucide="store" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 class="font-bold text-navy text-base">Segmen UMKM &amp; Industri Kecil Menengah</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Pendampingan pemilihan kapasitas alat yang hemat energi, perawatan terjangkau, dan solusi praktis kendala produksi harian.</p>
-        </div>
-      </div>
-
-      <div class="flex items-start gap-4 p-4 rounded-xl bg-canvas border border-border">
-        <div class="w-11 h-11 rounded-xl bg-amber-light text-amber flex items-center justify-center shrink-0">
-          <i data-lucide="factory" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 class="font-bold text-navy text-base">Perusahaan &amp; Pabrik Industri</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Jadwal *preventive maintenance* terukur, *descaling heat exchanger*, kalibrasi instrumen, dan pasokan *spare part* berkelanjutan.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Layanan Konsultasi & Jasa Service -->
-  <section id="layanan" class="py-16 md:py-24 border-b border-border">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="max-w-2xl">
-        <span class="font-mono text-xs uppercase tracking-wider text-teal font-semibold">Cakupan Layanan</span>
-        <h2 class="text-3xl font-extrabold text-navy mt-2 tracking-tight">Layanan Konsultasi &amp; Jasa Perawatan Alat</h2>
-        <p class="text-slate-600 mt-3 text-sm sm:text-base">
-          Kami menggabungkan analisis keteknikan proses dengan eksekusi perawatan lapangan untuk menjaga keandalan sistem operasi Anda.
-        </p>
-      </div>
-
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Kolom 1: Layanan Konsultasi -->
-        <div class="bg-white rounded-2xl border border-border p-7 shadow-xs">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-teal-light text-teal font-mono text-xs font-semibold mb-4">
-            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-            <span>01. Layanan Konsultasi Teknik</span>
-          </div>
-          <h3 class="text-xl font-bold text-navy">Perencanaan &amp; Evaluasi Sistem Proses</h3>
-          <p class="text-sm text-slate-600 mt-2">
-            Membantu pelaku usaha dan tim *engineering* pabrik mengambil keputusan teknis yang tepat sebelum investasi maupun saat terjadi gangguan operasi.
-          </p>
-
-          <div class="mt-6 space-y-4">
-            <div class="p-4 rounded-xl bg-canvas border border-border">
-              <h4 class="font-bold text-sm text-navy flex items-center gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-teal shrink-0"></i>
-                Rekomendasi Pemilihan Alat Sesuai Proses
-              </h4>
-              <p class="text-xs text-slate-600 mt-1 pl-6">Penentuan jenis peralatan paling efisien berdasarkan karakteristik fluida, suhu, tekanan, dan target produksi.</p>
-            </div>
-
-            <div class="p-4 rounded-xl bg-canvas border border-border">
-              <h4 class="font-bold text-sm text-navy flex items-center gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-teal shrink-0"></i>
-                Konsultasi Spesifikasi &amp; Kapasitas Alat
-              </h4>
-              <p class="text-xs text-slate-600 mt-1 pl-6">Perhitungan dimensi, laju alir (*flow rate*), beban panas (*heat duty*), material konstruksi, hingga daya motor yang sesuai.</p>
-            </div>
-
-            <div class="p-4 rounded-xl bg-canvas border border-border">
-              <h4 class="font-bold text-sm text-navy flex items-center gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-teal shrink-0"></i>
-                Solusi Permasalahan Operasional Peralatan
-              </h4>
-              <p class="text-xs text-slate-600 mt-1 pl-6">Analisis akar masalah (*troubleshooting*) penurunan efisiensi, kavitasi pompa, *flooding* kolom, hingga kegagalan perpindahan panas.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kolom 2: Jasa Service & Maintenance -->
-        <div class="bg-white rounded-2xl border border-border p-7 shadow-xs">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-light text-amber-dark font-mono text-xs font-semibold mb-4">
-            <i data-lucide="wrench" class="w-4 h-4"></i>
-            <span>02. Jasa Service &amp; Maintenance</span>
-          </div>
-          <h3 class="text-xl font-bold text-navy">Perawatan Berkala &amp; Pemulihan Performa</h3>
-          <p class="text-sm text-slate-600 mt-2">
-            Eksekusi pemeliharaan langsung pada unit peralatan industri untuk memperpanjang umur pakai dan mencegah kerusakan mendadak.
-          </p>
-
-          <ul class="mt-6 space-y-3.5 text-sm">
-            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-canvas border border-border">
-              <span class="w-8 h-8 rounded-lg bg-white border border-border flex items-center justify-center text-amber shrink-0">
-                <i data-lucide="droplets" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-bold text-navy">Service Pompa Industri</p>
-                <p class="text-xs text-slate-600 mt-0.5">Perbaikan kebocoran *mechanical seal*, *alignment* poros, pengecekan *impeller*, dan pengujian *head* maupun debit.</p>
-              </div>
-            </li>
-
-            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-canvas border border-border">
-              <span class="w-8 h-8 rounded-lg bg-white border border-border flex items-center justify-center text-amber shrink-0">
-                <i data-lucide="flame" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-bold text-navy">Pembersihan Heat Exchanger (Kerak / Fouling)</p>
-                <p class="text-xs text-slate-600 mt-0.5">*Chemical cleaning* maupun *mechanical brushing* pada *tube* dan *plate* untuk memulihkan koefisien perpindahan panas.</p>
-              </div>
-            </li>
-
-            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-canvas border border-border">
-              <span class="w-8 h-8 rounded-lg bg-white border border-border flex items-center justify-center text-amber shrink-0">
-                <i data-lucide="filter" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-bold text-navy">Perawatan Filter Industri</p>
-                <p class="text-xs text-slate-600 mt-0.5">Pembersihan *strainer*, evaluasi *pressure drop*, *backwashing*, dan penggantian media filtrasi.</p>
-              </div>
-            </li>
-
-            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-canvas border border-border">
-              <span class="w-8 h-8 rounded-lg bg-white border border-border flex items-center justify-center text-amber shrink-0">
-                <i data-lucide="gauge" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-bold text-navy">Pemeriksaan Alat Ukur &amp; Preventive Maintenance</p>
-                <p class="text-xs text-slate-600 mt-0.5">Pengecekan akurasi *pressure gauge*, sensor suhu/*flowmeter*, serta inspeksi terjadwal guna mencegah kerusakan fatal.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tim Spesialis Per Unit Operasi -->
-  <section id="spesialis" class="py-16 md:py-24 bg-white border-b border-border">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-teal font-semibold">Tim Ahli Unit Operasi</span>
-          <h2 class="text-3xl font-extrabold text-navy mt-2 tracking-tight">Spesialis Peralatan Industri Kami</h2>
-          <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
-            Setiap unit peralatan ditangani langsung oleh personel dengan spesialisasi khusus agar diagnosis dan perawatannya akurat.
-          </p>
-        </div>
-      </div>
-
-      <!-- Grid Kartu Spesialis -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="specialistsGrid">
-        <!-- Dirender oleh JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Katalog Spare Part Industri -->
-  <section id="sparepart" class="py-16 md:py-24 border-b border-border">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-amber-dark font-semibold">Komponen Pengganti</span>
-          <h2 class="text-3xl font-extrabold text-navy mt-2 tracking-tight">Penjualan Spare Part Alat Industri</h2>
-          <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
-            Menyediakan suku cadang dan komponen pengganti berkualitas yang kompatibel dengan berbagai spesifikasi peralatan pabrik maupun UMKM.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="sparepartsGrid">
-        <!-- Dirender oleh JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Formulir Pemesanan, Unggah Foto & Kalkulator Rekomendasi/Estimasi -->
-  <section id="pemesanan" class="py-16 md:py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="max-w-2xl mb-10">
-        <span class="font-mono text-xs uppercase tracking-wider text-teal font-semibold">Pemesanan &amp; Simulasi Biaya</span>
-        <h2 class="text-3xl font-extrabold text-navy mt-2 tracking-tight">Ajukan Konsultasi, Service, atau Spare Part</h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base">
-          Isi detail kebutuhan Anda di bawah ini untuk mendapatkan rekomendasi teknis awal beserta estimasi biaya secara langsung.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Form Input (7 Kolom) -->
-        <form id="bookingForm" class="lg:col-span-7 bg-canvas border border-border rounded-2xl p-6 sm:p-8 space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama / Perusahaan / UMKM</label>
-              <input type="text" id="clientName" required placeholder="Contoh: CV Sumber Pangan / Budi"
-                     class="w-full px-4 py-2.5 rounded-xl bg-white border border-border text-sm focus:outline-hidden focus:border-teal" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nomor WhatsApp / Email</label>
-              <input type="text" id="clientContact" required placeholder="Contoh: 0812-3456-7890"
-                     class="w-full px-4 py-2.5 rounded-xl bg-white border border-border text-sm focus:outline-hidden focus:border-teal" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Pilih Jenis Layanan</label>
-              <select id="serviceType" class="w-full px-4 py-2.5 rounded-xl bg-white border border-border text-sm font-medium focus:outline-hidden focus:border-teal">
-                <option value="konsultasi">Konsultasi Pemilihan / Spesifikasi / Solusi Alat</option>
-                <option value="service">Jasa Service &amp; Perawatan Alat</option>
-                <option value="preventive">Paket Preventive Maintenance Berkala</option>
-                <option value="sparepart">Pembelian Spare Part / Komponen Pengganti</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Unit Alat &amp; Spesialis</label>
-              <select id="unitType" class="w-full px-4 py-2.5 rounded-xl bg-white border border-border text-sm font-medium focus:outline-hidden focus:border-teal">
-                <option value="Distilasi">Distilasi (Spesialis: Yusuf)</option>
-                <option value="Boiler">Boiler (Spesialis: Killa)</option>
-                <option value="Heat Exchanger">Heat Exchanger (Spesialis: Ngindi)</option>
-                <option value="Pump">Pump / Pompa Industri (Spesialis: Sufi)</option>
-                <option value="Stirred Tank">Stirred Tank / Tangki Berpengaduk (Spesialis: Tessa)</option>
-                <option value="Cooling Tower">Cooling Tower (Spesialis: Lova)</option>
-                <option value="Filter & Alat Ukur">Filter Industri &amp; Alat Ukur</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Skala Operasional</label>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="cursor-pointer">
-                <input type="radio" name="scaleType" value="umkm" checked class="peer sr-only" />
-                <div class="p-3 rounded-xl bg-white border border-border peer-checked:border-teal peer-checked:bg-teal-light/60 text-center transition-all">
-                  <p class="text-sm font-bold text-navy">UMKM / Skala Menengah</p>
-                  <p class="text-[11px] text-slate-500">Kapasitas kecil – menengah</p>
+              <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 flex items-end justify-between gap-4">
+                <div>
+                  <span id="showcaseTag" class="font-mono text-[11px] uppercase tracking-wider text-amber font-semibold">Unit Proses 01</span>
+                  <p id="showcaseCaption" class="text-sm font-bold text-white mt-0.5">Optimalisasi Sistem Perpipaan &amp; Pompa</p>
                 </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="scaleType" value="industri" class="peer sr-only" />
-                <div class="p-3 rounded-xl bg-white border border-border peer-checked:border-teal peer-checked:bg-teal-light/60 text-center transition-all">
-                  <p class="text-sm font-bold text-navy">Perusahaan / Pabrik Industri</p>
-                  <p class="text-[11px] text-slate-500">Kapasitas besar / kontinu</p>
+
+                <!-- Tombol Geser Slide Pabrik 1 - 4 -->
+                <div class="flex items-center gap-1.5" id="factoryDots">
+                  <button type="button" onclick="setFactorySlide(0)" class="factory-dot w-6 h-2 rounded-full bg-teal transition-all" aria-label="Foto 1"></button>
+                  <button type="button" onclick="setFactorySlide(1)" class="factory-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" aria-label="Foto 2"></button>
+                  <button type="button" onclick="setFactorySlide(2)" class="factory-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" aria-label="Foto 3"></button>
+                  <button type="button" onclick="setFactorySlide(3)" class="factory-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" aria-label="Foto 4"></button>
                 </div>
-              </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Target Pasar & Pilar Layanan (Simpel & Ringkas) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-white border border-border flex items-start gap-4 shadow-2xs">
+            <div class="w-11 h-11 rounded-xl bg-teal-light text-teal flex items-center justify-center shrink-0">
+              <i data-lucide="store" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-navy text-base">Untuk Pelaku UMKM</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Rekomendasi kapasitas alat yang tepat guna dan hemat daya, perawatan berkala terjangkau, serta perbaikan cepat agar produksi tidak terhenti.
+              </p>
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Jelaskan Kebutuhan atau Permasalahan Alat</label>
-            <textarea id="problemDesc" rows="3" required
-                      placeholder="Contoh: Tekanan keluar pompa menurun dan seal bocor, atau butuh rekomendasi kapasitas heat exchanger untuk pasteurisasi 500 L/jam..."
-                      class="w-full px-4 py-2.5 rounded-xl bg-white border border-border text-sm focus:outline-hidden focus:border-teal"></textarea>
+          <div class="p-6 rounded-2xl bg-white border border-border flex items-start gap-4 shadow-2xs">
+            <div class="w-11 h-11 rounded-xl bg-amber-light text-amber-dark flex items-center justify-center shrink-0">
+              <i data-lucide="factory" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-navy text-base">Untuk Perusahaan Industri</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Pemeliharaan preventif terjadwal, pembersihan <em>fouling heat exchanger</em>, kalibrasi alat ukur, dan pengadaan <em>spare part</em> terstandar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pilar Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div onclick="switchTab('layanan')" class="cursor-pointer p-5 rounded-2xl bg-white border border-border hover:border-teal transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-lg bg-teal-light text-teal flex items-center justify-center">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+            </div>
+            <h3 class="font-bold text-navy mt-4">Konsultasi Pemilihan Alat</h3>
+            <p class="text-xs text-slate-600 mt-1">Spesifikasi, kapasitas, dan solusi permasalahan operasional unit proses.</p>
           </div>
 
-          <!-- Upload Foto Alat -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Unggah Foto Kondisi Alat / Nameplate (Opsional)</label>
-            <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-white text-center hover:border-teal transition-colors">
-              <input type="file" id="equipmentPhoto" accept="image/*" class="hidden" />
-              <label for="equipmentPhoto" class="cursor-pointer flex flex-col items-center justify-center gap-1.5">
-                <i data-lucide="image-plus" class="w-6 h-6 text-teal"></i>
-                <span class="text-sm font-semibold text-navy">Klik untuk memilih foto dari perangkat</span>
-                <span class="text-xs text-slate-500">Format JPG, PNG, atau WEBP (Maks. 5 MB)</span>
-              </label>
+          <div onclick="switchTab('layanan')" class="cursor-pointer p-5 rounded-2xl bg-white border border-border hover:border-teal transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-lg bg-amber-light text-amber-dark flex items-center justify-center">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+            </div>
+            <h3 class="font-bold text-navy mt-4">Service &amp; Preventive</h3>
+            <p class="text-xs text-slate-600 mt-1">Service pompa, pembersihan kerak HE, perawatan filter, dan cek alat ukur.</p>
+          </div>
 
-              <!-- Preview Gambar yang Diunggah -->
-              <div id="photoPreviewBox" class="hidden mt-4 pt-4 border-t border-border flex items-center justify-between gap-4 text-left">
-                <div class="flex items-center gap-3">
-                  <img id="photoPreviewImg" src="" alt="Preview Foto Alat" class="w-16 h-16 rounded-lg object-cover border border-border" />
-                  <div>
-                    <p id="photoFileName" class="text-xs font-bold text-navy truncate max-w-[180px] sm:max-w-xs"></p>
-                    <p class="text-[11px] text-teal font-medium">Foto siap dilampirkan ke spesialis</p>
+          <div onclick="switchTab('sparepart')" class="cursor-pointer p-5 rounded-2xl bg-white border border-border hover:border-teal transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-lg bg-slate-100 text-navy flex items-center justify-center">
+                <i data-lucide="package" class="w-5 h-5"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+            </div>
+            <h3 class="font-bold text-navy mt-4">Penjualan Spare Part</h3>
+            <p class="text-xs text-slate-600 mt-1">Suku cadang dan komponen pengganti siap pasang untuk berbagai unit alat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LAYANAN ==================== -->
+    <section id="panel-layanan" class="tab-panel">
+      <!-- Banner Header Bergradasi dengan pabrik2.jpg -->
+      <div class="relative bg-navy text-white overflow-hidden">
+        <img src="pabrik2.jpg" alt="Layanan Indumate" class="absolute inset-0 w-full h-full object-cover opacity-25" onerror="this.style.display='none'" />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-teal-dark/80"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+          <span class="font-mono text-xs uppercase tracking-wider text-amber font-semibold">Solusi End-to-End</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Layanan Konsultasi &amp; Jasa Perawatan</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl">
+            Pilih layanan teknis yang sesuai dengan kebutuhan operasional pabrik maupun usaha Anda.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Kartu Konsultasi -->
+        <div class="bg-white rounded-2xl border border-border p-6 sm:p-7 space-y-5 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-teal-light text-teal font-mono text-xs font-bold">01 • Konsultasi Proses</span>
+            <button type="button" onclick="quickOrder('konsultasi')" class="text-xs font-bold text-teal hover:underline">Ajukan Konsultasi →</button>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-canvas border border-border">
+              <h3 class="font-bold text-sm text-navy">Rekomendasi Pemilihan Alat</h3>
+              <p class="text-xs text-slate-600 mt-1">Menentukan tipe alat paling efisien sesuai karakteristik fluida, kondisi operasi, dan target produksi.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-canvas border border-border">
+              <h3 class="font-bold text-sm text-navy">Konsultasi Spesifikasi &amp; Kapasitas</h3>
+              <p class="text-xs text-slate-600 mt-1">Perhitungan dimensi, laju alir, beban perpindahan panas, hingga daya penggerak agar tidak <em>overspec</em> atau <em>underspec</em>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-canvas border border-border">
+              <h3 class="font-bold text-sm text-navy">Solusi Permasalahan Operasional</h3>
+              <p class="text-xs text-slate-600 mt-1">Analisis penyebab penurunan performa (kavitasi pompa, <em>fouling</em>, penurunan efisiensi separasi) beserta langkah perbaikannya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Jasa Service -->
+        <div class="bg-white rounded-2xl border border-border p-6 sm:p-7 space-y-5 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-amber-light text-amber-dark font-mono text-xs font-bold">02 • Jasa Service &amp; Maintenance</span>
+            <button type="button" onclick="quickOrder('service')" class="text-xs font-bold text-amber-dark hover:underline">Pesan Service →</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-canvas border border-border">
+              <i data-lucide="droplets" class="w-4 h-4 text-teal mb-2"></i>
+              <h3 class="font-bold text-sm text-navy">Service Pompa Industri</h3>
+              <p class="text-xs text-slate-600 mt-1">Perbaikan <em>mechanical seal</em>, <em>impeller</em>, <em>alignment</em> poros, dan pengujian debit.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-canvas border border-border">
+              <i data-lucide="flame" class="w-4 h-4 text-amber mb-2"></i>
+              <h3 class="font-bold text-sm text-navy">Pembersihan Heat Exchanger</h3>
+              <p class="text-xs text-slate-600 mt-1"><em>Descaling</em> kerak dan <em>fouling</em> untuk mengembalikan efektivitas perpindahan panas.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-canvas border border-border">
+              <i data-lucide="filter" class="w-4 h-4 text-teal mb-2"></i>
+              <h3 class="font-bold text-sm text-navy">Perawatan Filter Industri</h3>
+              <p class="text-xs text-slate-600 mt-1">Pembersihan <em>strainer</em>, evaluasi <em>pressure drop</em>, dan penggantian media filtrasi.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-canvas border border-border">
+              <i data-lucide="gauge" class="w-4 h-4 text-amber mb-2"></i>
+              <h3 class="font-bold text-sm text-navy">Cek Alat Ukur &amp; Preventive</h3>
+              <p class="text-xs text-slate-600 mt-1">Inspeksi berkala sensor, <em>pressure gauge</em>, dan pencegahan kerusakan mendadak.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SPESIALIS ==================== -->
+    <section id="panel-spesialis" class="tab-panel">
+      <!-- Banner Header Bergradasi dengan pabrik3.jpg -->
+      <div class="relative bg-navy text-white overflow-hidden">
+        <img src="pabrik3.jpg" alt="Tim Spesialis Indumate" class="absolute inset-0 w-full h-full object-cover opacity-25" onerror="this.style.display='none'" />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-teal-dark/80"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+          <span class="font-mono text-xs uppercase tracking-wider text-amber font-semibold">Personel Ahli Unit</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Tim Spesialis Peralatan Indumate</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl">
+            Setiap unit operasi ditangani langsung oleh spesialis berpengalaman di bidangnya.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="specialistsGrid">
+          <!-- Dirender oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SPARE PART ==================== -->
+    <section id="panel-sparepart" class="tab-panel">
+      <!-- Banner Header Bergradasi dengan pabrik4.jpg -->
+      <div class="relative bg-navy text-white overflow-hidden">
+        <img src="pabrik4.jpg" alt="Katalog Spare Part Indumate" class="absolute inset-0 w-full h-full object-cover opacity-25" onerror="this.style.display='none'" />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-amber-dark/70"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+          <span class="font-mono text-xs uppercase tracking-wider text-amber font-semibold">Suku Cadang Industri</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Katalog Spare Part &amp; Komponen Pengganti</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl">
+            Komponen pengganti siap kirim untuk menjaga kontinuitas operasi peralatan Anda.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="sparepartsGrid">
+          <!-- Dirender oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PESAN & ESTIMASI ==================== -->
+    <section id="panel-pemesanan" class="tab-panel">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="mb-8">
+          <span class="font-mono text-xs uppercase tracking-wider text-teal font-semibold">Formulir Layanan Terpadu</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Pesan Layanan, Unggah Foto &amp; Cek Estimasi</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">
+            Lengkapi detail di bawah untuk melihat rekomendasi teknis otomatis dan kisaran biaya layanan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form Input (7 Kolom) -->
+          <form id="bookingForm" class="lg:col-span-7 bg-white border border-border rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama / Perusahaan / UMKM</label>
+                <input type="text" id="clientName" required placeholder="Contoh: CV Maju Jaya / Andi"
+                       class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-border text-sm focus:outline-hidden focus:border-teal" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">WhatsApp / Email</label>
+                <input type="text" id="clientContact" required placeholder="Contoh: 0812-3456-7890"
+                       class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-border text-sm focus:outline-hidden focus:border-teal" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Jenis Layanan</label>
+                <select id="serviceType" class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-border text-sm font-medium focus:outline-hidden focus:border-teal">
+                  <option value="konsultasi">Konsultasi Pemilihan / Spesifikasi / Solusi</option>
+                  <option value="service">Jasa Service &amp; Pembersihan Alat</option>
+                  <option value="preventive">Preventive Maintenance Berkala</option>
+                  <option value="sparepart">Pembelian Spare Part Pengganti</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Unit Alat &amp; Spesialis</label>
+                <select id="unitType" class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-border text-sm font-medium focus:outline-hidden focus:border-teal">
+                  <option value="Distilasi">Distilasi — Yusuf</option>
+                  <option value="Boiler">Boiler — Killa</option>
+                  <option value="Heat Exchanger">Heat Exchanger — Ngindi</option>
+                  <option value="Pump">Pump — Sufi</option>
+                  <option value="Stirred Tank">Stirred Tank — Tessa</option>
+                  <option value="Cooling Tower">Cooling Tower — Lova</option>
+                  <option value="Filter & Alat Ukur">Filter Industri &amp; Alat Ukur</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Skala Usaha</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="scaleType" value="umkm" checked class="peer sr-only" />
+                  <div class="p-3 rounded-xl bg-canvas border border-border peer-checked:border-teal peer-checked:bg-teal-light/70 text-center transition-all">
+                    <p class="text-sm font-bold text-navy">UMKM</p>
+                    <p class="text-[11px] text-slate-500">Kapasitas kecil – menengah</p>
                   </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="scaleType" value="industri" class="peer sr-only" />
+                  <div class="p-3 rounded-xl bg-canvas border border-border peer-checked:border-teal peer-checked:bg-teal-light/70 text-center transition-all">
+                    <p class="text-sm font-bold text-navy">Perusahaan Industri</p>
+                    <p class="text-[11px] text-slate-500">Kapasitas besar / kontinu</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Kebutuhan atau Permasalahan Alat</label>
+              <textarea id="problemDesc" rows="3" required
+                        placeholder="Jelaskan gejala kerusakan, target kapasitas alat yang dicari, atau tipe spare part yang dibutuhkan..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-border text-sm focus:outline-hidden focus:border-teal"></textarea>
+            </div>
+
+            <!-- Upload Foto -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Unggah Foto Kondisi Alat (Opsional)</label>
+              <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-canvas text-center hover:border-teal transition-colors">
+                <input type="file" id="equipmentPhoto" accept="image/*" class="hidden" />
+                <label for="equipmentPhoto" class="cursor-pointer flex flex-col items-center justify-center gap-1">
+                  <i data-lucide="image-plus" class="w-5 h-5 text-teal"></i>
+                  <span class="text-xs sm:text-sm font-semibold text-navy">Pilih foto kondisi fisik atau <em>nameplate</em> alat</span>
+                  <span class="text-[11px] text-slate-500">JPG, PNG, atau WEBP</span>
+                </label>
+
+                <div id="photoPreviewBox" class="hidden mt-3 pt-3 border-t border-border flex items-center justify-between gap-3 text-left">
+                  <div class="flex items-center gap-3">
+                    <img id="photoPreviewImg" src="" alt="Preview" class="w-14 h-14 rounded-lg object-cover border border-border" />
+                    <div>
+                      <p id="photoFileName" class="text-xs font-bold text-navy truncate max-w-[180px]"></p>
+                      <p class="text-[11px] text-teal font-medium">Siap dilampirkan</p>
+                    </div>
+                  </div>
+                  <button type="button" id="removePhotoBtn" class="text-xs text-red-600 font-semibold hover:underline">Hapus</button>
                 </div>
-                <button type="button" id="removePhotoBtn" class="text-xs text-red-600 font-semibold hover:underline">Hapus</button>
               </div>
             </div>
-          </div>
 
-          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-teal text-white font-bold text-sm hover:bg-teal-dark transition-colors shadow-sm flex items-center justify-center gap-2">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Kirim Permintaan &amp; Buat Tiket Layanan</span>
-          </button>
-        </form>
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-teal hover:bg-teal-dark text-white font-bold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Kirim Permintaan Layanan</span>
+            </button>
+          </form>
 
-        <!-- Panel Live Rekomendasi & Estimasi Biaya (5 Kolom) -->
-        <div class="lg:col-span-5 bg-navy text-white rounded-2xl p-6 sm:p-8 shadow-xl sticky top-24">
-          <div class="flex items-center justify-between border-b border-slate-700 pb-4">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-wider text-amber font-semibold">Hasil Analisis Awal</span>
-              <h3 class="text-lg font-bold mt-0.5">Rekomendasi &amp; Estimasi Biaya</h3>
-            </div>
-            <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-teal-light">
-              <i data-lucide="sparkles" class="w-5 h-5"></i>
-            </span>
-          </div>
-
-          <div class="mt-5 space-y-4 text-sm">
-            <div class="p-3.5 rounded-xl bg-navy-light border border-slate-700 flex items-center justify-between">
+          <!-- Kartu Hasil Rekomendasi & Estimasi Biaya Otomatis (5 Kolom) -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-navy to-navy-light text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-slate-700/80">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-4">
               <div>
-                <p class="text-xs text-slate-400">Unit &amp; Spesialis Penanggung Jawab</p>
-                <p id="recSpecialist" class="font-bold text-white mt-0.5">Distilasi — Yusuf</p>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-amber font-semibold">Simulasi Otomatis</span>
+                <h3 class="text-lg font-bold mt-0.5">Rekomendasi &amp; Estimasi Biaya</h3>
               </div>
-              <span id="recBadge" class="font-mono text-xs px-2.5 py-1 rounded-md bg-teal/20 text-teal-light border border-teal/30">Konsultasi</span>
+              <span class="w-9 h-9 rounded-xl bg-teal/20 text-teal-light flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </span>
             </div>
 
-            <div>
-              <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Rekomendasi Tindakan Teknis</p>
-              <div class="p-4 rounded-xl bg-navy-light border border-slate-700 text-slate-200 text-xs sm:text-sm leading-relaxed" id="recActionText">
-                Evaluasi neraca massa &amp; energi kolom, penentuan jumlah stage teoritis/aktual, rasio refluks optimal, serta spesifikasi kondensor dan reboiler sesuai kebutuhan proses.
+            <div class="mt-5 space-y-4 text-sm">
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-slate-400">Spesialis Penanggung Jawab</p>
+                  <p id="recSpecialist" class="font-bold text-white mt-0.5">Distilasi — Yusuf</p>
+                </div>
+                <span id="recBadge" class="font-mono text-xs px-2.5 py-1 rounded-md bg-teal/25 text-teal-light">Konsultasi</span>
               </div>
-            </div>
 
-            <div class="pt-2 border-t border-slate-700">
-              <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Estimasi Biaya Awal (Indikatif)</p>
-              <p id="recPriceRange" class="text-2xl sm:text-3xl font-extrabold text-amber mt-1">Rp 750.000 – Rp 2.000.000</p>
-              <p id="recPriceNote" class="text-xs text-slate-400 mt-1">Estimasi untuk skala UMKM. Biaya final menyesuaikan kompleksitas &amp; kebutuhan komponen.</p>
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Rekomendasi Tindakan</p>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs sm:text-sm leading-relaxed" id="recActionText"></div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-700">
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Estimasi Biaya Awal</p>
+                <p id="recPriceRange" class="text-2xl sm:text-3xl font-extrabold text-amber mt-1"></p>
+                <p id="recPriceNote" class="text-xs text-slate-400 mt-1"></p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="bg-navy text-slate-300 border-t border-slate-800 py-12">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <div class="flex items-center gap-2 font-extrabold text-lg text-white">
-          <span class="w-8 h-8 rounded-lg bg-teal text-white flex items-center justify-center">
-            <i data-lucide="settings" class="w-4 h-4"></i>
-          </span>
-          <span>Engineer<span class="text-teal-light">Hub</span></span>
-        </div>
-        <p class="text-xs text-slate-400 mt-2 max-w-md">
-          Layanan konsultasi proses industri, perawatan peralatan (*maintenance*), dan penyediaan *spare part* untuk UMKM maupun perusahaan manufaktur.
-        </p>
-      </div>
+  </main>
 
-      <div class="text-xs text-slate-400 space-y-1">
-        <p class="font-semibold text-white">Unit Spesialisasi:</p>
-        <p>Distilasi • Boiler • Heat Exchanger • Pump • Stirred Tank • Cooling Tower</p>
+  <!-- Footer Ringkas -->
+  <footer class="bg-navy text-slate-400 border-t border-slate-800 py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2 font-bold text-white text-sm">
+        <span class="w-6 h-6 rounded-md bg-teal text-white flex items-center justify-center">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+        </span>
+        <span>Indumate</span>
       </div>
-    </div>
-    <div class="max-w-6xl mx-auto px-6 mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
-      <span>© 2026 Engineer Hub. Seluruh hak cipta dilindungi.</span>
-      <span>Industrial Process &amp; Equipment Care</span>
+      <p class="text-center">Konsultasi Proses • Perawatan Peralatan • Spare Part Industri</p>
+      <p>© 2026 Indumate</p>
     </div>
   </footer>
 
-  <!-- Modal Konfirmasi Pengajuan -->
+  <!-- Modal Konfirmasi Tiket -->
   <div id="ticketModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 border border-border shadow-2xl relative">
-      <button id="closeTicketModal" class="absolute top-5 right-5 p-2 rounded-lg text-slate-500 hover:bg-canvas hover:text-navy" aria-label="Tutup">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-border shadow-2xl relative">
+      <button id="closeTicketModal" class="absolute top-4 right-4 p-2 rounded-lg text-slate-500 hover:bg-canvas" aria-label="Tutup">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <div class="w-12 h-12 rounded-2xl bg-teal-light text-teal flex items-center justify-center mb-4">
+      <div class="w-11 h-11 rounded-xl bg-teal-light text-teal flex items-center justify-center mb-3">
         <i data-lucide="check-circle" class="w-6 h-6"></i>
       </div>
 
-      <h3 class="text-xl font-extrabold text-navy">Permintaan Layanan Berhasil Dibuat</h3>
-      <p class="text-sm text-slate-600 mt-1">Ringkasan tiket Anda telah disiapkan untuk ditindaklanjuti oleh tim spesialis kami:</p>
+      <h3 class="text-lg font-extrabold text-navy">Tiket Layanan Indumate Dibuat</h3>
+      <p class="text-xs text-slate-600 mt-1">Simpan atau salin ringkasan pengajuan Anda di bawah ini:</p>
 
-      <div id="ticketSummaryBox" class="mt-4 p-4 rounded-xl bg-canvas border border-border text-xs space-y-2 text-slate-700 font-mono"></div>
+      <div id="ticketSummaryBox" class="mt-4 p-3.5 rounded-xl bg-canvas border border-border text-xs text-slate-700 font-mono whitespace-pre-line"></div>
 
-      <div class="mt-6 flex flex-col sm:flex-row gap-3">
-        <button id="copyTicketBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-navy text-white text-xs font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+      <div class="mt-5 flex gap-2.5">
+        <button id="copyTicketBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-navy text-white text-xs font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5">
           <i data-lucide="copy" class="w-4 h-4"></i>
-          <span>Salin Ringkasan Tiket</span>
+          <span>Salin Ringkasan</span>
         </button>
         <button id="doneModalBtn" class="py-2.5 px-5 rounded-xl bg-teal text-white text-xs font-bold hover:bg-teal-dark transition-colors">
           Selesai
@@ -531,59 +568,161 @@
   </div>
 
   <script>
-    // Data Tim Spesialis & Nama File Gambar
+    // ==================== 1. DATA GALERI PABRIK (RASIO 4:3) ====================
+    const factorySlides = [
+      {
+        file: 'pabrik1.jpg',
+        tag: 'Fasilitas 01 • Sistem Fluida',
+        caption: 'Optimalisasi Jaringan Perpipaan & Pompa Industri'
+      },
+      {
+        file: 'pabrik2.jpg',
+        tag: 'Fasilitas 02 • Perpindahan Panas',
+        caption: 'Perawatan & Pembersihan Fouling Heat Exchanger'
+      },
+      {
+        file: 'pabrik3.jpg',
+        tag: 'Fasilitas 03 • Utilitas & Termal',
+        caption: 'Inspeksi Berkala Boiler, Distilasi & Cooling Tower'
+      },
+      {
+        file: 'pabrik4.jpg',
+        tag: 'Fasilitas 04 • Keandalan Operasi',
+        caption: 'Preventive Maintenance & Penggantian Spare Part'
+      }
+    ];
+
+    let currentSlide = 0;
+    let slideInterval;
+
+    function setFactorySlide(index) {
+      currentSlide = index;
+      const slide = factorySlides[index];
+      const heroBg = document.getElementById('heroBgImage');
+      const showcaseImg = document.getElementById('showcaseImg');
+
+      heroBg.src = slide.file;
+      showcaseImg.src = slide.file;
+      document.getElementById('showcaseTag').textContent = slide.tag;
+      document.getElementById('showcaseCaption').textContent = slide.caption;
+
+      document.querySelectorAll('.factory-dot').forEach((dot, idx) => {
+        if (idx === index) {
+          dot.classList.remove('w-2', 'bg-white/40');
+          dot.classList.add('w-6', 'bg-teal');
+        } else {
+          dot.classList.remove('w-6', 'bg-teal');
+          dot.classList.add('w-2', 'bg-white/40');
+        }
+      });
+    }
+
+    function startFactoryCarousel() {
+      slideInterval = setInterval(() => {
+        const next = (currentSlide + 1) % factorySlides.length;
+        setFactorySlide(next);
+      }, 4500);
+    }
+
+    // ==================== 2. NAVIGASI TAB BERGESER ====================
+    function updateTabSlider(activeBtn) {
+      const slider = document.getElementById('tabSlider');
+      if (!slider || !activeBtn) return;
+      slider.style.width = `${activeBtn.offsetWidth}px`;
+      slider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+    }
+
+    function switchTab(tabId) {
+      // Ubah status aktif pada tombol tab
+      const tabs = document.querySelectorAll('.nav-tab');
+      let targetBtn = null;
+
+      tabs.forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          targetBtn = btn;
+          btn.classList.remove('text-slate-600', 'font-semibold');
+          btn.classList.add('text-navy', 'font-bold');
+        } else {
+          btn.classList.remove('text-navy', 'font-bold');
+          btn.classList.add('text-slate-600', 'font-semibold');
+        }
+      });
+
+      // Geser slider & pastikan tab terlihat di layar kecil
+      if (targetBtn) {
+        updateTabSlider(targetBtn);
+        targetBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      // Tampilkan panel konten yang dipilih
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      const activePanel = document.getElementById(`panel-${tabId}`);
+      if (activePanel) {
+        activePanel.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('resize', () => {
+      const activeBtn = document.querySelector('.nav-tab.font-bold');
+      updateTabSlider(activeBtn);
+    });
+
+    // ==================== 3. DATA SPESIALIS & SPARE PART ====================
     const specialists = [
       {
         name: 'Yusuf',
         unit: 'Distilasi',
         photoFile: 'yusuf.jpg',
         initials: 'YS',
-        role: 'Spesialis Kolom Distilasi & Separasi Termal',
-        focus: 'Optimasi rasio refluks, evaluasi efisiensi tray/packing, perancangan kapasitas kolom distilasi UMKM hingga industri, dan troubleshooting flooding/weeping.'
+        role: 'Spesialis Kolom Distilasi',
+        focus: 'Optimasi rasio refluks, evaluasi efisiensi tray/packing, kapasitas kolom distilasi UMKM hingga industri, dan troubleshooting flooding.'
       },
       {
         name: 'Killa',
         unit: 'Boiler',
         photoFile: 'killa.jpg',
         initials: 'KL',
-        role: 'Spesialis Sistem Boiler & Pembangkit Uap',
-        focus: 'Konsultasi kapasitas steam boiler, efisiensi pembakaran, pencegahan kerak (scale) pada pipa api/pipa air, serta inspeksi katup pengaman (safety valve).'
+        role: 'Spesialis Sistem Boiler',
+        focus: 'Konsultasi kapasitas steam boiler, efisiensi pembakaran, pembersihan kerak pipa ketel uap, serta inspeksi safety valve.'
       },
       {
         name: 'Ngindi',
         unit: 'Heat Exchanger',
         photoFile: 'ngindi.jpg',
         initials: 'NG',
-        role: 'Spesialis Alat Penukar Kalor (HE)',
-        focus: 'Pembersihan kerak dan fouling (chemical & mechanical cleaning), evaluasi penurunan pressure drop, serta perhitungan luas perpindahan panas.'
+        role: 'Spesialis Heat Exchanger',
+        focus: 'Pembersihan kerak & fouling (chemical/mechanical cleaning), evaluasi pressure drop, dan perhitungan luas perpindahan panas.'
       },
       {
         name: 'Sufi',
         unit: 'Pump',
         photoFile: 'sufi.jpg',
         initials: 'SF',
-        role: 'Spesialis Pompa Industri & Sistem Perpipaan',
-        focus: 'Service pompa sentrifugal & positive displacement, perbaikan kebocoran mechanical seal, pencegahan kavitasi, serta pemilihan kurva head-kapasitas.'
+        role: 'Spesialis Pompa Industri',
+        focus: 'Service pompa sentrifugal & PD, penggantian mechanical seal bocor, pencegahan kavitasi, serta pemilihan kurva head-kapasitas.'
       },
       {
         name: 'Tessa',
         unit: 'Stirred Tank',
         photoFile: 'tessa.jpg',
         initials: 'TS',
-        role: 'Spesialis Tangki Berpengaduk & Reaktor Batch',
-        focus: 'Pemilihan jenis impeller (turbine, propeller, anchor), perhitungan daya pengadukan, homogenitas pencampuran, dan perawatan gearbox/shaft.'
+        role: 'Spesialis Tangki Berpengaduk',
+        focus: 'Pemilihan jenis impeller pengaduk sesuai viskositas, perhitungan daya motor/gearbox, homogenitas pencampuran, dan perawatan shaft.'
       },
       {
         name: 'Lova',
         unit: 'Cooling Tower',
         photoFile: 'lova.jpg',
         initials: 'LV',
-        role: 'Spesialis Menara Pendingin & Utilitas Air',
-        focus: 'Optimasi efektivitas pendinginan (approach & range), pembersihan lumut/kerak pada fill media, perawatan nozzle semprot, dan balancing fan.'
+        role: 'Spesialis Cooling Tower',
+        focus: 'Optimasi efektivitas pendinginan, pembersihan lumut/kerak pada fill media, perawatan nozzle semprot, dan balancing fan.'
       }
     ];
 
-    // Data Katalog Spare Part
     const spareparts = [
       {
         name: 'Mechanical Seal & Impeller Pompa',
@@ -598,7 +737,7 @@
         price: 'Mulai Rp 450.000'
       },
       {
-        name: 'Filter Cartridge, Bag Filter & Strainer Mesh',
+        name: 'Filter Cartridge, Bag Filter & Strainer',
         unit: 'Filter & Alat Ukur',
         spec: 'Ukuran pori 1 – 100 mikron untuk cairan & udara proses',
         price: 'Mulai Rp 120.000'
@@ -618,35 +757,32 @@
       {
         name: 'PVC Fill Pack & Spray Nozzle Cooling Tower',
         unit: 'Cooling Tower',
-        spec: 'Media perpindahan panas anti-penyumbatan & distribusi merata',
+        spec: 'Media perpindahan panas anti-sumbat & distribusi merata',
         price: 'Mulai Rp 300.000'
       }
     ];
 
-    // Render Kartu Spesialis dengan Penempatan File Gambar
-    const specialistsGrid = document.getElementById('specialistsGrid');
-    specialistsGrid.innerHTML = specialists.map(sp => `
-      <div class="bg-canvas border border-border rounded-2xl p-6 flex flex-col justify-between hover:border-teal/60 transition-all">
+    // Render Kartu Spesialis (Mempertahankan nama file yusuf.jpg - lova.jpg)
+    document.getElementById('specialistsGrid').innerHTML = specialists.map(sp => `
+      <div class="bg-white border border-border rounded-2xl p-6 flex flex-col justify-between hover:border-teal transition-all shadow-2xs">
         <div>
           <div class="flex items-center gap-4">
-            <!-- Wadah Foto Profil (Menggunakan nama file sesuai instruksi) -->
-            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-navy text-white border-2 border-white shadow-sm shrink-0 relative flex items-center justify-center">
-              <img src="${sp.photoFile}" 
-                   alt="Foto ${sp.name} - Spesialis ${sp.unit}" 
+            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-navy text-white border-2 border-slate-100 shadow-xs shrink-0 flex items-center justify-center">
+              <img src="${sp.photoFile}"
+                   alt="${sp.name} - ${sp.unit}"
                    class="w-full h-full object-cover object-top"
                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="hidden w-full h-full flex-col items-center justify-center bg-teal text-white">
                 <span class="font-bold text-lg">${sp.initials}</span>
-                <span class="font-mono text-[9px] opacity-80">${sp.photoFile}</span>
               </div>
             </div>
 
             <div>
-              <span class="inline-block font-mono text-xs px-2.5 py-0.5 rounded-md bg-teal-light text-teal font-semibold">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-teal-light text-teal font-bold">
                 Unit ${sp.unit}
               </span>
               <h3 class="text-xl font-extrabold text-navy mt-1">${sp.name}</h3>
-              <p class="text-xs font-medium text-slate-500">${sp.role}</p>
+              <p class="text-xs text-slate-500 font-medium">${sp.role}</p>
             </div>
           </div>
 
@@ -655,53 +791,55 @@
           </p>
         </div>
 
-        <div class="mt-5 pt-4 border-t border-border flex items-center justify-between">
-          <span class="font-mono text-[11px] text-slate-400">File: ${sp.photoFile}</span>
+        <div class="mt-5 pt-4 border-t border-border flex items-center justify-end">
           <button type="button" onclick="selectSpecialist('${sp.unit}')"
-                  class="text-xs font-bold text-teal hover:text-teal-dark inline-flex items-center gap-1">
-            <span>Pilih Spesialis</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  class="w-full py-2 px-4 rounded-xl bg-canvas hover:bg-teal text-teal hover:text-white border border-border hover:border-teal text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>Konsultasi dengan ${sp.name}</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       </div>
     `).join('');
 
     // Render Katalog Spare Part
-    const sparepartsGrid = document.getElementById('sparepartsGrid');
-    sparepartsGrid.innerHTML = spareparts.map(part => `
-      <div class="bg-white border border-border rounded-2xl p-6 flex flex-col justify-between shadow-2xs">
+    document.getElementById('sparepartsGrid').innerHTML = spareparts.map(part => `
+      <div class="bg-white border border-border rounded-2xl p-6 flex flex-col justify-between shadow-2xs hover:border-amber transition-all">
         <div>
-          <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-amber-light text-amber-dark font-semibold">${part.unit}</span>
+          <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-amber-light text-amber-dark font-bold">${part.unit}</span>
           <h3 class="font-bold text-base text-navy mt-3">${part.name}</h3>
           <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${part.spec}</p>
         </div>
         <div class="mt-5 pt-4 border-t border-border flex items-center justify-between">
           <span class="font-bold text-sm text-navy">${part.price}</span>
           <button type="button" onclick="orderSparepart('${part.name}', '${part.unit}')"
-                  class="px-3 py-1.5 rounded-lg bg-canvas border border-border text-xs font-bold text-teal hover:bg-teal hover:text-white transition-colors">
+                  class="px-3.5 py-1.5 rounded-xl bg-navy hover:bg-teal text-white text-xs font-bold transition-colors cursor-pointer">
             Pesan Part
           </button>
         </div>
       </div>
     `).join('');
 
-    // Helper: Pilih Spesialis dari Kartu
+    // ==================== 4. INTERAKSI PEMESANAN & ESTIMASI ====================
+    function quickOrder(service) {
+      document.getElementById('serviceType').value = service;
+      updateLiveRecommendation();
+      switchTab('pemesanan');
+    }
+
     function selectSpecialist(unitName) {
       document.getElementById('unitType').value = unitName;
       updateLiveRecommendation();
-      document.getElementById('pemesanan').scrollIntoView({ behavior: 'smooth' });
+      switchTab('pemesanan');
     }
 
-    // Helper: Pesan Spare Part dari Katalog
     function orderSparepart(partName, unitName) {
       document.getElementById('serviceType').value = 'sparepart';
       document.getElementById('unitType').value = unitName;
-      document.getElementById('problemDesc').value = `Permintaan penawaran & ketersediaan spare part: ${partName}.`;
+      document.getElementById('problemDesc').value = `Permintaan spare part: ${partName}.`;
       updateLiveRecommendation();
-      document.getElementById('pemesanan').scrollIntoView({ behavior: 'smooth' });
+      switchTab('pemesanan');
     }
 
-    // Logika Rekomendasi & Estimasi Biaya Otomatis
     const recommendationsMap = {
       'Distilasi': {
         specialist: 'Yusuf',
@@ -720,13 +858,13 @@
       'Heat Exchanger': {
         specialist: 'Ngindi',
         konsultasi: 'Perhitungan beban perpindahan panas (heat duty), penentuan luas permukaan (area), dan pemilihan tipe Shell & Tube atau Plate HE.',
-        service: 'Pembersihan kerak/fouling (chemical cleaning & hydro-jetting/brushing) untuk memulihkan laju perpindahan panas.',
+        service: 'Pembersihan kerak/fouling (chemical cleaning & mechanical brushing) untuk memulihkan laju perpindahan panas.',
         preventive: 'Monitoring berkala selisih suhu (LMTD) dan pressure drop untuk menjadwalkan pembersihan sebelum mampat.',
         sparepart: 'Penggantian gasket Plate HE, tube bundle, baffle, dan seal head cover.'
       },
       'Pump': {
         specialist: 'Sufi',
-        konsultasi: 'Analisis kurva sistem perpipaan, perhitungan Total Dynamic Head (TDH), NPSHa vs NPSHr (anti-kavitasi), dan pemilihan daya pompa.',
+        konsultasi: 'Analisis kurva sistem perpipaan, perhitungan Total Dynamic Head (TDH), anti-kavitasi (NPSH), dan pemilihan daya pompa.',
         service: 'Overhaul pompa industri, penggantian mechanical seal bocor, shaft alignment, dan pembersihan impeller.',
         preventive: 'Pengecekan getaran (vibrasi), suhu bearing, pelumasan rutin, dan inspeksi tekanan hisap/tekan.',
         sparepart: 'Penyediaan mechanical seal, impeller, bearing, wear ring, dan coupling pompa.'
@@ -747,7 +885,7 @@
       },
       'Filter & Alat Ukur': {
         specialist: 'Tim Instrumentasi & Utilitas',
-        konsultasi: 'Pemilihan mikron filtrasi yang sesuai beban padatan serta penentuan spesifikasi alat ukur tekanan, suhu, dan laju alir.',
+        konsultasi: 'Pemilihan mikron filtrasi sesuai beban padatan serta penentuan spesifikasi alat ukur tekanan, suhu, dan laju alir.',
         service: 'Pembersihan rumah filter/strainer, penggantian media filter, serta pemeriksaan akurasi pressure gauge & sensor.',
         preventive: 'Pencatatan differential pressure filter berkala dan kalibrasi rutin instrumen ukur proses.',
         sparepart: 'Penggantian cartridge filter, bag filter, pressure gauge, thermowell, dan flowmeter.'
@@ -793,11 +931,9 @@
 
     document.getElementById('serviceType').addEventListener('change', updateLiveRecommendation);
     document.getElementById('unitType').addEventListener('change', updateLiveRecommendation);
-    document.querySelectorAll('input[name="scaleType"]').forEach(radio => {
-      radio.addEventListener('change', updateLiveRecommendation);
-    });
+    document.querySelectorAll('input[name="scaleType"]').forEach(r => r.addEventListener('change', updateLiveRecommendation));
 
-    // Preview Unggah Foto Alat
+    // Preview Upload Foto
     const photoInput = document.getElementById('equipmentPhoto');
     const photoPreviewBox = document.getElementById('photoPreviewBox');
     const photoPreviewImg = document.getElementById('photoPreviewImg');
@@ -823,9 +959,8 @@
       photoPreviewBox.classList.add('hidden');
     });
 
-    // Submit Form & Tampilkan Tiket
+    // Submit Form & Modal Tiket
     const ticketModal = document.getElementById('ticketModal');
-    const ticketSummaryBox = document.getElementById('ticketSummaryBox');
     let latestTicketText = '';
 
     document.getElementById('bookingForm').addEventListener('submit', (e) => {
@@ -840,18 +975,18 @@
       const estPrice = document.getElementById('recPriceRange').textContent;
 
       latestTicketText = [
-        `TIKET LAYANAN ENGINEER HUB`,
-        `--------------------------`,
-        `Klien       : ${name} (${scale})`,
-        `Kontak      : ${contact}`,
-        `Layanan     : ${serviceLabels[service]}`,
-        `Unit Alat   : ${unit} (Spesialis: ${specName})`,
-        `Lampiran    : ${uploadedPhotoName}`,
-        `Estimasi    : ${estPrice}`,
-        `Keterangan  : ${desc}`
+        `TIKET LAYANAN INDUMATE`,
+        `-----------------------`,
+        `Klien      : ${name} (${scale})`,
+        `Kontak     : ${contact}`,
+        `Layanan    : ${serviceLabels[service]}`,
+        `Unit       : ${unit} (Spesialis: ${specName})`,
+        `Foto Alat  : ${uploadedPhotoName}`,
+        `Estimasi   : ${estPrice}`,
+        `Keterangan : ${desc}`
       ].join('\n');
 
-      ticketSummaryBox.innerText = latestTicketText;
+      document.getElementById('ticketSummaryBox').textContent = latestTicketText;
       ticketModal.classList.remove('hidden');
       ticketModal.classList.add('flex');
     });
@@ -862,7 +997,7 @@
       btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Tersalin!</span>`;
       lucide.createIcons();
       setTimeout(() => {
-        btn.innerHTML = `<i data-lucide="copy" class="w-4 h-4"></i><span>Salin Ringkasan Tiket</span>`;
+        btn.innerHTML = `<i data-lucide="copy" class="w-4 h-4"></i><span>Salin Ringkasan</span>`;
         lucide.createIcons();
       }, 2000);
     });
@@ -875,14 +1010,14 @@
     document.getElementById('closeTicketModal').addEventListener('click', closeModal);
     document.getElementById('doneModalBtn').addEventListener('click', closeModal);
 
-    // Toggle Menu Mobile
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
+    // Inisialisasi Halaman
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateLiveRecommendation();
+      startFactoryCarousel();
+      const firstTab = document.querySelector('.nav-tab[data-tab="beranda"]');
+      updateTabSlider(firstTab);
     });
-
-    // Inisialisasi
-    updateLiveRecommendation();
-    lucide.createIcons();
   </script>
 </body>
 </html>
